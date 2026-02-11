@@ -7,31 +7,57 @@ import java.util.Map;
 
 public class Customer  {
 
-    int id;
+    private static int nextId = 1;
+    private final int id;
 
     public Customer() {
-        id += 1;
+        this.id = nextId;
+        nextId++;
     }
 
-    Map<String, Product> cart = new HashMap<>();
+    Map<Product, Integer> cart = new HashMap<>();
 
-    public void addProduct(Product product) {
-        cart.put(product.getName(), product);
-    }
-
-    public void listProducts() {
-        for (String product : cart.keySet()) {
-            System.out.println(product + " " + cart.get(product).getPrice());
+    public void addProduct(Product product, int quantity) {
+        if (cart.containsKey(product)) {
+            cart.put(product, cart.get(product) + quantity);
+        } else {
+            cart.put(product, quantity);
         }
     }
 
-    public void deleteProduct() {
+    public void listProducts() {
+        for (Map.Entry<Product, Integer> entry : cart.entrySet()) {
+            Product k = entry.getKey();
+            Integer v = entry.getValue();
+            System.out.println(k.getName() + " - " + k.getPrice() + " zł" + " x " + entry.getValue());
+        }
+    }
 
+    private double calculateTotal() {
+        double total = 0;
+        for (Map.Entry<Product, Integer> entry : cart.entrySet()) {
+            total += entry.getKey().getPrice() * entry.getValue();
+        }
+        String stringTotal = String.format("%.2f", total);
+        return  Double.parseDouble(stringTotal);
     }
 
     public void finishShopping() {
+        System.out.println("Do zapłaty " + calculateTotal());
+        cart.clear();
 
     }
+
+
+
+    public void deleteProduct(Product product) {
+        if (cart.get(product) == 1) {
+            cart.remove(product);
+        } else {
+            cart.put(product, cart.get(product) - 1);
+        }
+    }
+
 
     public int getId() {
         return id;

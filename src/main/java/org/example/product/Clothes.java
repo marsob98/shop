@@ -1,8 +1,8 @@
 package org.example.product;
 
 public class Clothes extends  AbstractProduct {
-    int size;
-    String color;
+    private int size;
+    private String color;
 
 
     public Clothes(String name, double price, int size, String color) {
@@ -14,5 +14,13 @@ public class Clothes extends  AbstractProduct {
     @Override
     public ProductType getType() {
         return ProductType.CLOTHES;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public String getColor() {
+        return color;
     }
 }

@@ -2,14 +2,18 @@ package org.example.product;
 
 public abstract class AbstractProduct implements Product {
 
-    String name;
-    double price;
-    int amount;
+    private String name;
+    private double price;
 
     public AbstractProduct(String name, double price) {
+        if (name == null) {
+            throw new IllegalArgumentException("Wymagana poprawna nazwa");
+        }
+        if (price < 0) {
+            throw new IllegalArgumentException("Cena nie może być ujemna! ");
+        }
         this.name = name;
         this.price = price;
-        amount += 1;
     }
 
     @Override
@@ -22,13 +26,5 @@ public abstract class AbstractProduct implements Product {
         return name;
     }
 
-    @Override
-    public int GetAmount() {
-        return amount;
-    }
 
-//    @Override
-//    public ProductType getType() {
-//        return null;
-//    }
 }
